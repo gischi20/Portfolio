@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gideon Schippers Portfolio</title>
+<meta property="og:title" content="Gideon Schippers — Photographer">
+<meta property="og:description" content="People, landscape and aviation photography.">
+<meta property="og:image" content="img/u-b5fb0e7398.jpg">
+<meta name="description" content="Gideon Schippers — photographer and filmmaker. People, landscape, aviation and film.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: the work is the page. Justified photo rows on a 12-col Swiss frame, hairline rules, mono metadata; one red accent for state. */
+:root{
+  --paper:#ECECE9;
+  --ink:#0D0D0D;
+  --mute:#76767A;
+  --rule:#C9C9C5;
+  --signal:#FF3B0F;
+  --night:#0B0B0C;
+  --display:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --gut:clamp(16px,2.4vw,36px);
+  --gap:clamp(6px,.7vw,10px);
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper)}
+body{background:var(--paper);color:var(--ink);font-family:var(--display);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;line-height:1.4}
+.wrap{padding-inline:var(--gut)}
+.tnum{font-variant-numeric:tabular-nums}
+h1,h2{font-weight:800;letter-spacing:-.05em;line-height:.88;text-wrap:balance}
+
+/* header */
+.bar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.bar .in{display:flex;align-items:center;gap:24px;height:58px}
+.brand{display:flex;align-items:baseline;gap:12px;text-decoration:none;margin-right:auto;min-width:0}
+.brand b{font-weight:850;font-size:19px;letter-spacing:-.045em;white-space:nowrap}
+.brand b i{font-style:normal;color:var(--signal)}
+.brand span{color:var(--mute);white-space:nowrap}
+.nav{display:flex;gap:clamp(14px,2.2vw,32px)}
+.nav a{text-decoration:none;position:relative;padding-block:6px}
+.nav a sup{color:var(--mute);font-size:9px;margin-left:2px}
+.nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1.5px;background:var(--signal);transition:right .25s}
+.nav a:hover::after,.nav a[aria-current="page"]::after{right:0}
+.nav a[aria-current="page"]{color:var(--signal)}
+.ig{text-decoration:none;color:var(--mute)}
+.ig:hover{color:var(--ink)}
+
+/* views */
+[data-view]{display:none}
+[data-view].on{display:block;animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* label rows */
+.lrow{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-block:18px 14px;color:var(--mute)}
+.lrow b{color:var(--ink);font-weight:500}
+
+/* justified grid */
+.jgrid{display:flex;flex-direction:column;gap:var(--gap)}
+.jrow{display:flex;gap:var(--gap)}
+.tile{position:relative;flex:none;border:0;padding:0;background:#d6d6d2;cursor:zoom-in;overflow:hidden;display:block}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.1,1),opacity .4s;opacity:0}
+.tile img.ld{opacity:1}
+.tile:hover img{transform:scale(1.025)}
+.tile .cap{position:absolute;left:10px;bottom:9px;right:10px;color:#fff;text-align:left;opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s;text-shadow:0 1px 8px rgba(0,0,0,.5);display:flex;justify-content:space-between;gap:10px}
+.tile:hover .cap,.tile:focus-visible .cap{opacity:1;transform:none}
+
+
+/* home: uniform 3:2 mosaic (native camera frame), no gaps, edge to edge */
+#g-home.sqgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-inline:calc(-1 * var(--gut))}
+#g-home.sqgrid .tile{aspect-ratio:3/2;width:auto;height:auto}
+@media (max-width:1000px){#g-home.sqgrid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:600px){#g-home.sqgrid{grid-template-columns:repeat(2,1fr)}}
+
+/* home */
+.reel-sec{margin-top:clamp(56px,8vw,120px);background:var(--night);color:#EDEDEA;padding-block:clamp(40px,6vw,80px)}
+.sec-head{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap);align-items:end;padding-bottom:20px;border-bottom:1px solid currentColor;margin-bottom:22px}
+.sec-head .idx{grid-column:span 2}
+.sec-head h2{grid-column:span 7;font-size:clamp(48px,8vw,136px)}
+.sec-head .note{grid-column:span 3;justify-self:end;text-align:right}
+.reel-sec .sec-head{border-color:#3a3a3c}
+.reel-sec .sec-head .idx,.reel-sec .sec-head .note{color:#8a8a8e}
+
+/* video player */
+.player{position:relative;aspect-ratio:16/9;background:#161618 center/cover no-repeat;overflow:hidden;border:0;width:100%;display:block;cursor:pointer;color:#fff;text-align:left}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.55))}
+.player .pt{position:absolute;left:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,26px);right:120px;font-weight:800;letter-spacing:-.045em;line-height:.9;font-size:clamp(26px,4vw,64px)}
+.player .pm{position:absolute;left:clamp(14px,2vw,28px);top:clamp(14px,2vw,22px);color:rgba(255,255,255,.8)}
+.player .pb{position:absolute;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,26px);width:clamp(56px,6vw,92px);aspect-ratio:1;border-radius:50%;background:var(--signal);display:grid;place-items:center;transition:transform .25s}
+.player:hover .pb{transform:scale(1.07)}
+.player .pb svg{width:30%;margin-left:7%}
+.player.type{background:var(--ink)}
+.player.type .pt{font-size:clamp(30px,5vw,80px);top:clamp(44px,5vw,70px);bottom:auto}
+.player .soon{position:absolute;inset:auto 0 0 0;background:#fff;color:var(--ink);padding:10px 14px;transform:translateY(100%);transition:transform .25s}
+.player.msg .soon{transform:none}
+.reel-sec .meta{display:flex;justify-content:space-between;gap:16px;padding-top:14px;color:#8a8a8e}
+
+/* about strip */
+.about{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap);padding-block:clamp(56px,8vw,110px) 0;align-items:start}
+.about .lbl{grid-column:1 / span 3;color:var(--mute)}
+.about figure{grid-column:4 / span 3}
+.about figure img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 80%}
+.about figure figcaption{color:var(--mute);margin-top:8px}
+.about .txt{grid-column:8 / span 5;display:flex;flex-direction:column;gap:20px}
+.about .txt p:first-child{font-size:clamp(22px,2vw,30px);font-weight:450;letter-spacing:-.025em;line-height:1.2}
+.about .txt p{max-width:46ch}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{text-decoration:none;border:1px solid var(--ink);padding:8px 12px;border-radius:999px}
+.links a:hover{background:var(--ink);color:var(--paper)}
+
+/* gallery head */
+.ghead{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap);align-items:end;padding-block:clamp(40px,6vw,90px) 18px;border-bottom:1px solid var(--ink);margin-bottom:var(--gap)}
+.ghead h1{grid-column:1 / span 8;font-size:clamp(72px,15vw,250px);letter-spacing:-.065em;line-height:.8;margin-bottom:-.06em}
+.ghead .gm{grid-column:9 / span 4;justify-self:end;text-align:right;display:flex;flex-direction:column;gap:8px;color:var(--mute)}
+.ghead .gm b{color:var(--ink);font-weight:500}
+.gnext{display:flex;justify-content:space-between;align-items:baseline;padding-block:clamp(40px,6vw,80px) 0;border-top:1px solid var(--ink);margin-top:clamp(40px,6vw,80px);text-decoration:none}
+.gnext span:last-child{font-size:clamp(40px,7vw,110px);font-weight:800;letter-spacing:-.055em;line-height:.85}
+.gnext:hover span:last-child{color:var(--signal)}
+
+/* videos */
+.vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,2vw,28px) var(--gap)}
+.vcard{display:flex;flex-direction:column;gap:10px}
+.vcard .vm{display:flex;justify-content:space-between;gap:12px;color:var(--mute)}
+.vcard .vm b{color:var(--ink);font-family:var(--display);text-transform:none;letter-spacing:-.02em;font-size:17px;font-weight:650}
+.vcard .player:not(.type) .pt{display:none}
+.vcard .player.type .pt{font-size:clamp(26px,3.4vw,52px)}
+
+/* footer */
+footer{margin-top:clamp(64px,8vw,120px);border-top:1px solid var(--rule);padding-block:20px 28px;display:flex;justify-content:space-between;gap:24px;color:var(--mute)}
+footer p{max-width:80ch;text-transform:none;letter-spacing:0;font-size:12px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(11,11,12,.97);color:#EDEDEA;display:none;grid-template-rows:auto minmax(0,1fr) auto}
+.lb.on{display:grid;animation:fade .2s ease both}
+.lb-top,.lb-bot{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px var(--gut)}
+.lb-stage{position:relative;display:grid;place-items:center;padding:0 clamp(56px,6vw,96px);min-height:0}
+.lb-stage{overflow:hidden;--lbx:clamp(64px,6vw,100px)}
+.lb-stage img{position:absolute;top:0;left:var(--lbx);width:calc(100% - 2 * var(--lbx));height:100%;object-fit:contain;transition:opacity .25s}
+.lb-btn{background:none;border:1px solid #3a3a3c;color:#EDEDEA;width:46px;height:46px;border-radius:50%;cursor:pointer;font-size:18px;display:grid;place-items:center}
+.lb-btn:hover{background:#EDEDEA;color:var(--night)}
+.lb-prev,.lb-next{position:absolute;top:50%;transform:translateY(-50%)}
+.lb-prev{left:var(--gut)}.lb-next{right:var(--gut)}
+.lb-close{border-radius:999px;width:auto;padding:0 16px;font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase}
+.lb-bot .c{color:#fff}
+.lb-bot .n{color:#8a8a8e}
+
+
+/* edit mode */
+.edbtn{border:1px solid var(--ink);background:transparent;padding:8px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.edbtn[aria-pressed="true"]{background:var(--signal);border-color:var(--signal);color:#fff}
+.edbar{background:var(--ink);color:var(--paper)}
+.edin{display:flex;align-items:center;gap:16px;min-height:40px;flex-wrap:wrap;padding-block:6px}
+.edin #ed-st{margin-left:auto;color:#bdbdb8}
+.edin #ed-st.bad{color:#ff8a6b}
+.tb{font:500 10.5px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;border:1px solid rgba(255,255,255,.5);background:rgba(13,13,13,.6);color:#fff;padding:7px 9px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.tb.on{background:var(--signal);border-color:var(--signal)}
+.tb.rm:hover{background:#fff;color:var(--ink)}
+.edin .tb{border-color:#5a5a5c;background:transparent}
+.addzone{display:none}
+body.editing.can-upload .addzone{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border:1.5px dashed var(--ink);padding:16px;margin-bottom:var(--gap);color:var(--mute)}
+.addzone.over{border-color:var(--signal);background:color-mix(in srgb,var(--signal) 8%,transparent)}
+.addbtn{background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:999px;cursor:pointer}
+.addbtn input{position:absolute;width:1px;height:1px;opacity:0}
+.addbtn:focus-within{outline:2px solid var(--signal);outline-offset:3px}
+.upst{color:var(--ink)}
+body.editing .tile{cursor:default}
+body.editing .tile:hover img{transform:none}
+body.editing .tile .cap{display:none}
+.tools{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:8px;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 35%,transparent 65%,rgba(0,0,0,.6))}
+.trow{display:flex;gap:6px;flex-wrap:wrap}
+.tools select{font:500 10.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;background:rgba(13,13,13,.7);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:6px 8px}
+.capin{width:100%;font:12px/1.2 var(--mono);background:rgba(13,13,13,.6);color:#fff;border:1px solid rgba(255,255,255,.35);padding:7px 8px}
+.capin:focus{outline:none;border-color:var(--signal)}
+.tile.is-hidden img{opacity:.22!important;filter:grayscale(1)}
+.tile.is-hidden::after{content:"Removed";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--paper);padding:6px 10px;pointer-events:none}
+.empty{padding:40px 0;color:var(--mute)}
+.grip{font:500 10.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:#fff;background:rgba(13,13,13,.6);border:1px dashed rgba(255,255,255,.6);padding:7px 9px;border-radius:999px;cursor:grab}
+.tb.mv{padding:7px 8px}
+.tile.cropping{cursor:move;outline:2px solid var(--signal);outline-offset:-2px;touch-action:none}
+.tile.cropping .tools{display:none}
+.tile.cropping img{transition:none}
+.cropbar{position:absolute;left:8px;right:8px;bottom:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:#fff;z-index:4}
+.cropbar span{background:rgba(13,13,13,.7);padding:7px 9px;border-radius:999px;margin-right:auto}
+.tile.cropping::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,transparent calc(33.33% - .5px),rgba(255,255,255,.45) calc(33.33% - .5px),rgba(255,255,255,.45) calc(33.33% + .5px),transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),rgba(255,255,255,.45) calc(66.66% - .5px),rgba(255,255,255,.45) calc(66.66% + .5px),transparent calc(66.66% + .5px)),linear-gradient(to bottom,transparent calc(33.33% - .5px),rgba(255,255,255,.45) calc(33.33% - .5px),rgba(255,255,255,.45) calc(33.33% + .5px),transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),rgba(255,255,255,.45) calc(66.66% - .5px),rgba(255,255,255,.45) calc(66.66% + .5px),transparent calc(66.66% + .5px))}
+
+body.editing .tile[draggable="true"]{cursor:grab}
+.tile.dragging{opacity:.35}
+.tile.drop-l{box-shadow:inset 4px 0 0 var(--signal)}
+.tile.drop-r{box-shadow:inset -4px 0 0 var(--signal)}
+.tile.drop-l::before,.tile.drop-r::before{content:"";position:absolute;top:0;bottom:0;width:4px;background:var(--signal);z-index:3}
+.tile.drop-l::before{left:0}.tile.drop-r::before{right:0}
+
+
+@media (max-width:860px){
+  .brand span{display:none}
+  .ig{display:none}
+  .bar .in{gap:14px}
+  .sec-head h2,.ghead h1{grid-column:1 / -1}
+  .sec-head .idx{grid-column:1 / -1;order:-1}
+  .sec-head .note,.ghead .gm{grid-column:1 / -1;justify-self:start;text-align:left}
+  .about .lbl,.about figure,.about .txt{grid-column:1 / -1}
+  .about figure{max-width:360px}
+  .vgrid{grid-template-columns:1fr}
+  footer{flex-direction:column}
+}
+@media (max-width:560px){
+  .bar .in{height:auto;flex-wrap:wrap;padding-block:12px;row-gap:8px}
+  .nav{width:100%;justify-content:space-between}
+  .lb-stage{--lbx:8px}
+  .lb-prev,.lb-next{top:auto;bottom:-58px;transform:none}
+  .lb-prev{left:auto;right:calc(var(--gut) + 54px)}
+  .lb-bot{padding-right:140px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap in">
+    <a class="brand" href="#" aria-label="Gideon Schippers, home"><b>Gideon Schippers<i>.</i></b><span class="mono">Photographer · Filmmaker</span></a>
+    <nav class="nav mono" aria-label="Galleries" id="nav"></nav>
+    <a class="ig mono" href="https://www.instagram.com/lensofgideon/">@lensofgideon ↗</a>
+    <button class="edbtn mono" id="ed-btn" type="button" hidden aria-pressed="false">Edit galleries</button>
+  </div>
+  <div class="edbar mono" id="ed-bar" hidden><div class="wrap edin"><span><b>Editing</b> · Drag photos to reorder · Only you see these controls</span><span id="ed-st" role="status" aria-live="polite"></span><button class="tb" id="ed-done" type="button">Done</button></div></div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section data-view="home" aria-label="Selected work">
+    <div class="wrap">
+      <div class="lrow mono"><span><b>Selected work</b> · 2023–2026</span><span id="home-count"></span></div>
+      <div class="jgrid" id="g-home"></div>
+    </div>
+
+    <div class="wrap">
+      <div class="about">
+        <span class="lbl mono">(About)</span>
+        <figure><img src="img/about.jpg" alt="Gideon Schippers walking across the desert in combat gear with a Sony camera in hand" loading="lazy" width="1320" height="1954"><figcaption class="mono">In the field, Combat Camera</figcaption></figure>
+        <div class="txt">
+          <p>I'm Gideon, a photographer and filmmaker who spent his Marine Corps career behind the camera.</p>
+          <p>I started in Combat Camera at MCAS Yuma, shooting from the back of helicopters and the edge of flight lines, and now lead marketing for Recruiting Station San Francisco. Three-time Marine Corps VIEC award winner, with work displayed at the National Museum of the Marine Corps. Based in Central Oregon.</p>
+          <div class="links mono">
+            <a href="https://www.instagram.com/lensofgideon/">Instagram ↗</a>
+            <a href="https://www.dvidshub.net/portfolio/1754048/gideon-schippers">DVIDS ↗</a>
+            <a href="https://www.linkedin.com/in/gideon-schippers-0bb716346">LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERIES (filled by script) -->
+  <section data-view="people" aria-labelledby="h-people"><div class="wrap" data-gallery="people"></div></section>
+  <section data-view="landscape" aria-labelledby="h-landscape"><div class="wrap" data-gallery="landscape"></div></section>
+  <section data-view="things" aria-labelledby="h-things"><div class="wrap" data-gallery="things"></div></section>
+
+</main>
+
+<div class="wrap"><footer class="mono"><p>Personal portfolio. Views are my own and do not represent the Department of Defense or the U.S. Marine Corps. The appearance of U.S. Department of Defense visual information does not imply or constitute DoD endorsement.</p><span>© 2026 Gideon Schippers</span></footer></div>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="lb-top mono"><span id="lb-g"></span><button class="lb-btn lb-close" id="lb-close">Close ✕</button></div>
+  <div class="lb-stage">
+    <img id="lb-img" alt="">
+    <button class="lb-btn lb-prev" id="lb-prev" aria-label="Previous photo">←</button>
+    <button class="lb-btn lb-next" id="lb-next" aria-label="Next photo">→</button>
+  </div>
+  <div class="lb-bot mono"><span class="c" id="lb-c"></span><span class="n tnum" id="lb-n"></span></div>
+</div>
+
+<script>
+var PHOTOS=[{"f":"img/p00.jpg","g":"people","c":"Aircrew","y":"2023","w":1200,"h":1800,"home":1,"fy0":22},{"f":"img/p01.jpg","g":"people","c":"Fight night","y":"2023","w":1800,"h":1200,"home":6},{"f":"img/p02.jpg","g":"people","c":"Couple session, Smith Rock","y":"2024","w":1200,"h":1800,"home":5,"fy0":45},{"f":"img/p03.jpg","g":"people","c":"Golden hour, Smith Rock","y":"2024","w":1200,"h":1800,"home":0},{"f":"img/p04.jpg","g":"people","c":"Couple session, Smith Rock","y":"2024","w":1200,"h":1800,"home":0},{"f":"img/p05.jpg","g":"people","c":"Aircrew","y":"2023","w":1800,"h":1200,"home":0},{"f":"img/p06.jpg","g":"people","c":"Aircrew, cockpit","y":"2023","w":1800,"h":1200,"home":0},{"f":"img/p07.jpg","g":"people","c":"Aircrew, in flight","y":"2023","w":1800,"h":1200,"home":0},{"f":"img/p08.jpg","g":"people","c":"Gunner on the ramp","y":"2023","w":1800,"h":1200,"home":8},{"f":"img/p09.jpg","g":"people","c":"Drill Instructor","y":"","w":1800,"h":1200,"home":4},{"f":"img/p10.jpg","g":"people","c":"Poolee","y":"","w":1800,"h":1200,"home":0},{"f":"img/p11.jpg","g":"people","c":"Training","y":"2024","w":1800,"h":1200,"home":0},{"f":"img/p12.jpg","g":"people","c":"Casualty drill","y":"2024","w":1800,"h":1200,"home":0},{"f":"img/p13.jpg","g":"people","c":"Training","y":"2024","w":1800,"h":1200,"home":0},{"f":"img/p14.jpg","g":"people","c":"Golden Gate","y":"","w":1800,"h":1200,"home":11},{"f":"img/p15.jpg","g":"people","c":"Golden Gate","y":"","w":1800,"h":1200,"home":0},{"f":"img/p16.jpg","g":"people","c":"Portrait, redwoods","y":"","w":1200,"h":1800,"home":16,"fy0":22},{"f":"img/p17.jpg","g":"people","c":"Portrait, redwoods","y":"","w":1200,"h":1800,"home":0},{"f":"img/p18.jpg","g":"people","c":"Times Square","y":"","w":1200,"h":1800,"home":0},{"f":"img/p19.jpg","g":"people","c":"Times Square","y":"","w":1200,"h":1800,"home":0},{"f":"img/p20.jpg","g":"people","c":"Groomsman","y":"","w":1299,"h":1800,"home":0},{"f":"img/p21.jpg","g":"people","c":"Groomsmen","y":"","w":1800,"h":1175,"home":0},{"f":"img/p22.jpg","g":"people","c":"Wedding","y":"2024","w":1800,"h":1200,"home":0},{"f":"img/p23.jpg","g":"people","c":"Dunes","y":"","w":1800,"h":1201,"home":12},{"f":"img/p24.jpg","g":"people","c":"Dunes","y":"","w":1800,"h":1201,"home":0},{"f":"img/p25.jpg","g":"people","c":"Dunes","y":"2023","w":1800,"h":1201,"home":0},{"f":"img/p26.jpg","g":"people","c":"Senior portrait","y":"","w":1440,"h":1800,"home":0},{"f":"img/p27.jpg","g":"people","c":"Senior portrait","y":"","w":1800,"h":1200,"home":0},{"f":"img/p28.jpg","g":"people","c":"Senior portrait","y":"","w":1440,"h":1800,"home":0},{"f":"img/p29.jpg","g":"people","c":"Pilot portrait","y":"2023","w":1201,"h":1800,"home":0},{"f":"img/p30.jpg","g":"people","c":"Portrait","y":"2023","w":1200,"h":1800,"home":0},{"f":"img/p31.jpg","g":"people","c":"Maternity","y":"","w":1201,"h":1800,"home":0},{"f":"img/p32.jpg","g":"people","c":"Portrait","y":"","w":1200,"h":1800,"home":0},{"f":"img/p33.jpg","g":"people","c":"Point Lobos","y":"2026","w":1200,"h":1800,"home":0},{"f":"img/p34.jpg","g":"people","c":"Point Lobos","y":"2026","w":1800,"h":1200,"home":0},{"f":"img/l35.jpg","g":"landscape","c":"Edge of the World","y":"2024","w":1800,"h":1200,"home":2},{"f":"img/l36.jpg","g":"landscape","c":"Edge of the World","y":"2024","w":1200,"h":1800,"home":0},{"f":"img/l37.jpg","g":"landscape","c":"El Capitan, Yosemite","y":"2024","w":1800,"h":1200,"home":9},{"f":"img/l38.jpg","g":"landscape","c":"Tunnel View, Yosemite","y":"2024","w":1800,"h":1200,"home":15},{"f":"img/l39.jpg","g":"landscape","c":"Half Dome, Yosemite","y":"2024","w":1800,"h":1200,"home":0},{"f":"img/l40.jpg","g":"landscape","c":"Milky Way","y":"2023","w":1800,"h":1201,"home":10},{"f":"img/l41.jpg","g":"landscape","c":"Point Lobos","y":"2026","w":1800,"h":1200,"home":0},{"f":"img/l42.jpg","g":"landscape","c":"Point Lobos","y":"2026","w":1800,"h":1200,"home":0},{"f":"img/l43.jpg","g":"landscape","c":"Point Lobos","y":"2026","w":1800,"h":1200,"home":0},{"f":"img/l44.jpg","g":"landscape","c":"Point Lobos","y":"2026","w":1200,"h":1800,"home":0},{"f":"img/l45.jpg","g":"landscape","c":"Cypress grove, Point Lobos","y":"2026","w":1800,"h":1200,"home":0},{"f":"img/l46.jpg","g":"landscape","c":"Dunes","y":"2023","w":1800,"h":1201,"home":0},{"f":"img/l47.jpg","g":"landscape","c":"Lake","y":"","w":1800,"h":1012,"home":0},{"f":"img/t48.jpg","g":"things","c":"CH-53E external lift","y":"2024","w":1800,"h":1200,"home":3},{"f":"img/t49.jpg","g":"things","c":"External lift, from the crew door","y":"2024","w":1800,"h":1200,"home":0},{"f":"img/t50.jpg","g":"things","c":"F-35B landing","y":"2024","w":1800,"h":1200,"home":13},{"f":"img/t51.jpg","g":"things","c":"F-22 Raptor","y":"2024","w":1200,"h":1800,"home":0},{"f":"img/t52.jpg","g":"things","c":"Fat Albert and the Silent Drill Platoon","y":"2023","w":1800,"h":1200,"home":7},{"f":"img/t53.jpg","g":"things","c":"Rifle toss","y":"2023","w":1800,"h":1200,"home":0},{"f":"img/t54.jpg","g":"things","c":"Fat Albert","y":"2023","w":1800,"h":1200,"home":0},{"f":"img/t55.jpg","g":"things","c":"CH-53E, low level","y":"2023","w":1800,"h":1200,"home":0},{"f":"img/t56.jpg","g":"things","c":"CH-53E over water","y":"2023","w":1800,"h":1200,"home":0},{"f":"img/t57.jpg","g":"things","c":"From the cockpit","y":"2023","w":1800,"h":1200,"home":0},{"f":"img/t58.jpg","g":"things","c":"After dark","y":"2023","w":1800,"h":1012,"home":14},{"f":"img/t59.jpg","g":"things","c":"Sunset","y":"2023","w":1800,"h":1201,"home":0},{"f":"img/t60.jpg","g":"things","c":"Sandstone, Point Lobos","y":"2026","w":1800,"h":1200,"home":0},{"f":"img/t61.jpg","g":"things","c":"MCAS Yuma Takes Flight","y":"2024","w":2400,"h":672,"home":0}];
+// Paste YouTube links into yt (full URL or ID). Empty = "coming soon".
+var REEL={t:'Film Reel',m:'2026 · 4K',yt:'',poster:'img/t55.jpg'};
+var VIDEOS=[
+  {t:'Edge of the World',m:'Short film · 2025',yt:'',poster:'img/l35.jpg'},
+  {t:'Battle of the Bay',m:'Mini documentary · 2026',yt:'',poster:'img/p09.jpg'},
+  {t:'MCAS Yuma Takes Flight',m:'Behind the shot · 2024',yt:'',poster:'img/t61.jpg'},
+  {t:'German Armed Forces Proficiency Badge',m:'Short doc · 2026',yt:'',poster:''},
+  {t:'Celebrity Sweat',m:'Event · 2026',yt:'',poster:''}
+];
+var GALLERIES=[
+  {k:'people',t:'People',d:'Marines, aircrew, couples and portraits'},
+  {k:'landscape',t:'Landscape',d:'Yosemite, Arizona, Point Lobos and the night sky'},
+  {k:'things',t:'Things',d:'Aircraft, gear and details'}
+];
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var GNAMES={people:'People',landscape:'Landscape',things:'Things'};
+  // ---------- state: built-in photos + saved edits ----------
+  var cfg={"added":[{"c":"","g":"people","h":1200,"id":"c2a87b72a8790436e8a73eec19ea1819","w":1800,"y":"","url":"img/u-c2a87b72a8.jpg"},{"c":"","g":"people","h":1800,"id":"8a271301c324db82f797f7ce1f35e18d","w":1200,"y":"","url":"img/u-8a271301c3.jpg"},{"c":"","g":"people","h":1200,"id":"078b8e57338216426c0aa93bc33dccf0","w":1800,"y":"","url":"img/u-078b8e5733.jpg"},{"c":"","g":"people","h":1200,"id":"b5fb052c9d84b526a28c6e977116aac9","w":1800,"y":"","url":"img/u-b5fb052c9d.jpg"},{"c":"","g":"people","h":1200,"id":"18b66a0d8378c04262ec430e43fa0a61","w":1800,"y":"","url":"img/u-18b66a0d83.jpg"},{"c":"","g":"people","h":1800,"id":"c5f3caeb12019b1fae242721c97a7a57","w":1440,"y":"","url":"img/u-c5f3caeb12.jpg"},{"c":"","g":"people","h":1800,"id":"6d27cc72348993fdf33159da3ebe4dbc","w":1440,"y":"","url":"img/u-6d27cc7234.jpg"},{"c":"","g":"people","h":1200,"id":"f6c4f036232d488e9d170490a4980dd0","w":1800,"y":"","url":"img/u-f6c4f03623.jpg"},{"c":"","g":"people","h":1800,"id":"66b294d934a9d37bd063014f7ccee246","w":1200,"y":"","url":"img/u-66b294d934.jpg"},{"c":"","g":"people","h":1200,"id":"84a1b4b5e9687e53d6718eac6183daad","w":1800,"y":"","url":"img/u-84a1b4b5e9.jpg"},{"c":"","g":"people","h":1800,"id":"03a2228b986df8d9639137af945be459","w":1200,"y":"","url":"img/u-03a2228b98.jpg"},{"c":"","g":"people","h":1800,"id":"d02c35844fc7e62558e093c2a7f9a18e","w":1200,"y":"","url":"img/u-d02c35844f.jpg"},{"c":"","g":"people","h":1200,"id":"9e06c8ee675c9157826f8a61009ad3be","w":1800,"y":"","url":"img/u-9e06c8ee67.jpg"},{"c":"","g":"people","h":1200,"id":"b810573fde309b39bf1d12042a7dc146","w":1800,"y":"","url":"img/u-b810573fde.jpg"},{"c":"","g":"people","h":1200,"id":"e8e1ac0a1501a29bf9ca913512757b93","w":1800,"y":"","url":"img/u-e8e1ac0a15.jpg"},{"c":"","g":"people","h":1200,"id":"498258a54d8a0cf2686e8d86700a9fff","w":1800,"y":"","url":"img/u-498258a54d.jpg"},{"c":"","g":"people","h":1200,"id":"0321e7bb2e2660ce8140e88451922254","w":1800,"y":"","url":"img/u-0321e7bb2e.jpg"},{"c":"","g":"people","h":1200,"id":"d03eae2276f38254935f2b2e77c0b48a","w":1800,"y":"","url":"img/u-d03eae2276.jpg"},{"c":"","g":"people","h":1200,"id":"15b667cc6231ad1d7c2ebbbb16a91e14","w":1800,"y":"","url":"img/u-15b667cc62.jpg"},{"c":"","g":"people","h":1800,"id":"8669660bfcd8b60bf50f5747d1392762","w":1200,"y":"","url":"img/u-8669660bfc.jpg"},{"c":"","g":"landscape","h":1200,"id":"0faa7639a9f9a8d76f661235d30464ab","w":1800,"y":"","url":"img/u-0faa7639a9.jpg"},{"c":"","g":"landscape","h":1200,"id":"ee83f5ea34c966d5306290d7f34b6bcd","w":1800,"y":"","url":"img/u-ee83f5ea34.jpg"},{"c":"","g":"landscape","h":1201,"id":"445dab68a99998eb80f6e0952c09ba8b","w":1800,"y":"","url":"img/u-445dab68a9.jpg"},{"c":"","g":"landscape","h":1200,"id":"0c2eacc193a2f780d37ce086b76b5758","w":1800,"y":"","url":"img/u-0c2eacc193.jpg"},{"c":"","g":"landscape","h":1200,"id":"17d9952e143e3dba14fecb0ff65cc654","w":1800,"y":"","url":"img/u-17d9952e14.jpg"},{"c":"","g":"landscape","h":1200,"id":"510f7a38f7283ad28941a8fa1b0a0b8b","w":1800,"y":"","url":"img/u-510f7a38f7.jpg"}],"captions":{"img/l37.jpg":"El Capitan - Yosemite, CA","img/l40.jpg":"Cowboy Bar - Jackson, WY","img/l38.jpg":"","img/l35.jpg":"Rodeo","img/p00.jpg":"CH-53K, Arizona","img/p01.jpg":"Mammoth Hot Springs, Yellowstone","img/p02.jpg":"Edge of the World, Arizona","img/p14.jpg":"CH-53E aerial refuel","img/p16.jpg":"Snowboarder","img/p30.jpg":"Wedding","img/t48.jpg":"Helo insert"},"focus":{"img/p16.jpg":[50,22,1]},"hidden":["img/p34.jpg","img/p32.jpg","img/p26.jpg","img/p07.jpg","img/p13.jpg","img/p33.jpg","img/p03.jpg","img/p17.jpg","img/p28.jpg","img/p30.jpg","img/p20.jpg","img/t61.jpg","img/t51.jpg"],"home":{},"moved":{"img/l35.jpg":"people","img/l38.jpg":"people","img/l46.jpg":"people","img/p00.jpg":"things","img/p01.jpg":"landscape","img/p02.jpg":"landscape","img/p14.jpg":"things"},"order":{"home":["img/p00.jpg","img/p09.jpg","img/l35.jpg","img/p08.jpg","img/p02.jpg","img/t48.jpg","img/p16.jpg","img/l40.jpg","img/t50.jpg","img/p23.jpg","img/t58.jpg","img/p01.jpg","img/l38.jpg","img/t52.jpg","img/l37.jpg","img/p14.jpg"],"landscape":["img/p02.jpg","img/l37.jpg","img/p01.jpg","a:0faa7639a9f9a8d76f661235d30464ab","a:445dab68a99998eb80f6e0952c09ba8b","img/l36.jpg","img/l39.jpg","a:ee83f5ea34c966d5306290d7f34b6bcd","img/l41.jpg","img/l42.jpg","img/l43.jpg","img/l44.jpg","img/l45.jpg","img/l47.jpg","img/l40.jpg","a:510f7a38f7283ad28941a8fa1b0a0b8b","a:17d9952e143e3dba14fecb0ff65cc654","a:0c2eacc193a2f780d37ce086b76b5758"],"people":["img/p09.jpg","img/p08.jpg","a:b5fb052c9d84b526a28c6e977116aac9","a:18b66a0d8378c04262ec430e43fa0a61","a:078b8e57338216426c0aa93bc33dccf0","img/p05.jpg","img/p06.jpg","img/p29.jpg","img/p11.jpg","img/p12.jpg","img/l38.jpg","a:f6c4f036232d488e9d170490a4980dd0","a:498258a54d8a0cf2686e8d86700a9fff","a:0321e7bb2e2660ce8140e88451922254","img/p10.jpg","img/l35.jpg","a:c2a87b72a8790436e8a73eec19ea1819","a:8669660bfcd8b60bf50f5747d1392762","a:15b667cc6231ad1d7c2ebbbb16a91e14","a:d03eae2276f38254935f2b2e77c0b48a","a:c5f3caeb12019b1fae242721c97a7a57","a:6d27cc72348993fdf33159da3ebe4dbc","img/p15.jpg","img/p18.jpg","img/p19.jpg","img/p16.jpg","img/p23.jpg","img/l46.jpg","img/p24.jpg","img/p25.jpg","img/p04.jpg","img/p27.jpg","img/p22.jpg","img/p21.jpg","img/p31.jpg","a:03a2228b986df8d9639137af945be459","a:d02c35844fc7e62558e093c2a7f9a18e","a:9e06c8ee675c9157826f8a61009ad3be","a:b810573fde309b39bf1d12042a7dc146","a:e8e1ac0a1501a29bf9ca913512757b93","a:66b294d934a9d37bd063014f7ccee246","a:84a1b4b5e9687e53d6718eac6183daad","a:8a271301c324db82f797f7ce1f35e18d"],"things":["img/p00.jpg","img/p14.jpg","img/t50.jpg","img/t48.jpg","img/t58.jpg","img/t57.jpg","img/t55.jpg","img/t56.jpg","img/t49.jpg","img/t52.jpg","img/t53.jpg","img/t54.jpg","img/t59.jpg","img/t60.jpg"]},"replaced":{"img/l35.jpg":{"h":1200,"id":"dd1e9c03a9e0e3dc0b9f5ad0c26e1b6e","w":1800,"url":"img/u-dd1e9c03a9.jpg"},"img/l38.jpg":{"h":1200,"id":"3e138a4ffcf121cf9d4ac1202071f274","w":1800,"url":"img/u-3e138a4ffc.jpg"},"img/l40.jpg":{"h":1200,"id":"f4b8de0d9a44f8510054b33dafc1bed1","w":1800,"url":"img/u-f4b8de0d9a.jpg"},"img/p00.jpg":{"h":1200,"id":"b5fb0e7398d3d76327f3bc687deb4d24","w":1800,"url":"img/u-b5fb0e7398.jpg"},"img/p01.jpg":{"h":1200,"id":"0b04d354189a20a262452e34eabdf3d6","w":1800,"url":"img/u-0b04d35418.jpg"},"img/p02.jpg":{"h":1200,"id":"eac925b8cb19cd462214297245db5c96","w":1800,"url":"img/u-eac925b8cb.jpg"},"img/p14.jpg":{"h":1200,"id":"695388bb49e2612b3e446722f0e0d90d","w":1800,"url":"img/u-695388bb49.jpg"},"img/p16.jpg":{"h":1200,"id":"b1b35261754a7216c4eb3898eebd58c5","w":1800,"url":"img/u-b1b3526175.jpg"},"img/p30.jpg":{"h":1200,"id":"85b8fd62849598d1a6a208506c3c40bb","w":1800,"url":"img/u-85b8fd6284.jpg"},"img/t48.jpg":{"h":1200,"id":"858af2acbd7b95ee9f53f993cbb77ec5","w":1800,"url":"img/u-858af2acbd.jpg"}}};
+  var editing=false,canEdit=false,assets=null,docRef=null;
+  var by={};
+  function keyOf(p){return p.id?('a:'+p.id):p.f;}
+  function derive(){
+    var all=PHOTOS.map(function(p){return Object.assign({},p,{key:p.f});})
+      .concat((cfg.added||[]).map(function(a){return {f:a.url||('/_blob/'+a.id),g:a.g,c:a.c||'',y:a.y||'',w:a.w,h:a.h,home:0,id:a.id,key:'a:'+a.id,up:true};}));
+    var hid={};(cfg.hidden||[]).forEach(function(k){hid[k]=1;});
+    var maxBase=0;
+    all.forEach(function(p){
+      var k=p.key;
+      var rp=!p.up&&cfg.replaced&&cfg.replaced[k];
+      if(rp&&rp.id&&rp.w>0&&rp.h>0){p.f=rp.url||('/_blob/'+rp.id);p.w=rp.w;p.h=rp.h;p.rep=true;}
+      if(cfg.moved&&cfg.moved[k])p.g=cfg.moved[k];
+      if(cfg.captions&&typeof cfg.captions[k]==='string')p.c=cfg.captions[k];
+      if(cfg.home&&k in cfg.home)p.home=+cfg.home[k]||0;
+      p.hidden=!!hid[k];
+      var fo=cfg.focus&&cfg.focus[k];p.fx=fo?+fo[0]:50;p.fy=fo?+fo[1]:(p.fy0||50);p.z=fo&&fo[2]?+fo[2]:1;
+      if(p.home>maxBase)maxBase=p.home;
+    });
+    by={people:[],landscape:[],things:[],home:[]};
+    all.forEach(function(p){
+      if(!by[p.g])return;
+      if(!p.hidden||editing)by[p.g].push(p);
+      if(p.home>0&&(!p.hidden||editing))by.home.push(p);
+    });
+    by.home.sort(function(a,b){return a.home-b.home;});
+    by._max=maxBase;
+    ['people','landscape','things','home'].forEach(function(g){
+      var ord=(cfg.order&&cfg.order[g])||[];if(!ord.length)return;
+      var pos={};ord.forEach(function(k,i){pos[k]=i;});
+      var list=by[g],base={};list.forEach(function(p,i){base[p.key]=i;});
+      list.sort(function(a,b){var pa=a.key in pos?pos[a.key]:1e6+base[a.key],pb=b.key in pos?pos[b.key]:1e6+base[b.key];return pa-pb;});
+    });
+  }
+
+  // ---------- nav + shells ----------
+  var nav=document.getElementById('nav');
+  GALLERIES.forEach(function(g){var a=document.createElement('a');a.href='#'+g.k;a.dataset.k=g.k;nav.appendChild(a);});
+  GALLERIES.forEach(function(g,i){
+    var host=document.querySelector('[data-gallery="'+g.k+'"]');if(!host)return;
+    var next=GALLERIES[(i+1)%GALLERIES.length];
+    host.innerHTML='<div class="ghead"><h1 id="h-'+g.k+'">'+g.t+'</h1><div class="gm mono"><b class="tnum" data-count="'+g.k+'"></b><span>'+g.d+'</span></div></div>'+
+      '<div class="addzone mono" data-add="'+g.k+'"><label class="addbtn"><input type="file" accept="image/*" multiple data-file="'+g.k+'"> + Add photos to '+g.t+'</label><span>or drop images here · resized to 1800px, location data removed</span><span class="upst" data-upst="'+g.k+'"></span></div>'+
+      '<div class="jgrid" id="g-'+g.k+'"></div>'+
+      '<a class="gnext" href="#'+next.k+'"><span class="mono">Next gallery</span><span>'+next.t+' →</span></a>';
+  });
+  function counts(){
+    function vis(k){return by[k].filter(function(p){return !p.hidden;}).length;}
+    nav.querySelectorAll('a').forEach(function(a){
+      var k=a.dataset.k,n=vis(k);
+      a.textContent=GALLERIES.filter(function(g){return g.k===k;})[0].t;
+      var s=document.createElement('sup');s.className='tnum';s.textContent=n;a.appendChild(s);
+    });
+    document.querySelectorAll('[data-count]').forEach(function(b){b.textContent=vis(b.dataset.count)+' photographs';});
+    document.getElementById('home-count').textContent=vis('home')+' frames';
+  }
+
+  // ---------- justified layout ----------
+  function layout(key){
+    var el=document.getElementById('g-'+key);if(!el||!el.offsetParent)return;
+    var items=by[key],W=el.clientWidth,gap=parseFloat(getComputedStyle(el).rowGap)||8;
+    var target=key==='home'?Math.max(240,W*.3):Math.max(200,W*.22);
+    if(W<600)target=W*.62;
+    if(editing)target=Math.max(target,260);
+    el.innerHTML='';var row=[],ar=0;
+    if(key==='home'){
+      el.classList.add('sqgrid');el.innerHTML='';
+      if(!items.length){var e0=document.createElement('p');e0.className='mono empty';e0.textContent='No photos on the home page. Use ☆ Home in any gallery.';el.appendChild(e0);return;}
+      items.forEach(function(p){el.appendChild(tile(p,key,0));});return;
+    }
+    if(!items.length){var e=document.createElement('p');e.className='mono empty';e.textContent=editing?'No photos here yet. Add some above.':'No photos yet.';el.appendChild(e);return;}
+    function emit(r,h){
+      var d=document.createElement('div');d.className='jrow';
+      r.forEach(function(p){d.appendChild(tile(p,key,h));});
+      el.appendChild(d);
+    }
+    items.forEach(function(p){
+      row.push(p);ar+=p.w/p.h;
+      var h=(W-gap*(row.length-1))/ar;
+      if(h<=target){emit(row,h);row=[];ar=0;}
+    });
+    if(row.length){var h=Math.min(target,(W-gap*(row.length-1))/ar);emit(row,h);}
+  }
+  function tile(p,key,h){
+    var b=document.createElement('div');b.className='tile'+(p.hidden?' is-hidden':'');
+    if(h){b.style.width=(p.w/p.h*h)+'px';b.style.height=h+'px';}
+    b.tabIndex=0;b.setAttribute('role','button');b.setAttribute('aria-label','Open photo: '+p.c);
+    var im=new Image();im.alt=p.c;im.loading=key==='home'?'eager':'lazy';im.decoding='async';im.width=p.w;im.height=p.h;
+    im.onload=function(){im.classList.add('ld');};im.src=p.f;if(im.complete)im.classList.add('ld');
+    if(key==='home')applyCrop(im,p);
+    b.appendChild(im);
+    var cap=document.createElement('span');cap.className='cap mono';
+    var c1=document.createElement('span');c1.textContent=p.c;var c2=document.createElement('span');c2.textContent=p.y||'';
+    cap.appendChild(c1);cap.appendChild(c2);b.appendChild(cap);
+    function open(){if(editing)return;var list=by[key].filter(function(q){return !q.hidden;});openLB(key,list.indexOf(p));}
+    b.addEventListener('click',open);
+    b.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target===b)open();});
+    if(editing){b.appendChild(tools(p,key));dragify(b,p,key);}
+    return b;
+  }
+
+  // ---------- edit tools on each photo ----------
+  function tools(p,view){
+    var t=document.createElement('div');t.className='tools mono';
+    var top=document.createElement('div');top.className='trow';
+    var lt=document.createElement('button');lt.type='button';lt.className='tb mv';lt.textContent='←';lt.title='Move earlier';lt.setAttribute('aria-label','Move earlier');
+    var rt2=document.createElement('button');rt2.type='button';rt2.className='tb mv';rt2.textContent='→';rt2.title='Move later';rt2.setAttribute('aria-label','Move later');
+    lt.addEventListener('click',function(){nudge(view,p.key,-1);});
+    rt2.addEventListener('click',function(){nudge(view,p.key,1);});
+    var grip=document.createElement('span');grip.className='grip';grip.textContent='⠿ Drag';grip.setAttribute('aria-hidden','true');
+    var sel=document.createElement('select');sel.setAttribute('aria-label','Gallery for this photo');
+    Object.keys(GNAMES).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=GNAMES[k];if(k===p.g)o.selected=true;sel.appendChild(o);});
+    sel.addEventListener('change',function(){
+      if(p.up){cfg.added.forEach(function(a){if(a.id===p.id)a.g=sel.value;});}
+      else{var orig=PHOTOS.filter(function(q){return q.f===p.key;})[0];if(orig&&orig.g===sel.value)delete cfg.moved[p.key];else cfg.moved[p.key]=sel.value;}
+      commit('Moved to '+GNAMES[sel.value]);
+    });
+    var star=document.createElement('button');star.type='button';star.className='tb'+(p.home>0?' on':'');
+    star.textContent=p.home>0?'★ Home':'☆ Home';star.title='Show on the home page collage';
+    star.addEventListener('click',function(){cfg.home[p.key]=p.home>0?0:(by._max+1);commit(p.home>0?'Removed from home':'Added to home');});
+    var rm=document.createElement('button');rm.type='button';rm.className='tb rm';
+    if(p.up){
+      rm.textContent='Delete';
+      rm.addEventListener('click',function(){
+        if(!rm.dataset.arm){rm.dataset.arm=1;rm.textContent='Confirm delete';setTimeout(function(){if(rm.isConnected){delete rm.dataset.arm;rm.textContent='Delete';}},3000);return;}
+        cfg.added=cfg.added.filter(function(a){return a.id!==p.id;});delete cfg.home[p.key];delete cfg.captions[p.key];
+        commit('Photo deleted');if(assets)assets.delete(p.id).catch(function(){});
+      });
+    }else{
+      rm.textContent=p.hidden?'Restore':'Remove';
+      rm.addEventListener('click',function(){
+        if(p.hidden)cfg.hidden=cfg.hidden.filter(function(k){return k!==p.key;});else cfg.hidden.push(p.key);
+        commit(p.hidden?'Restored':'Removed (Restore anytime)');
+      });
+    }
+    top.appendChild(grip);top.appendChild(lt);top.appendChild(rt2);
+    if(view==='home'){var cb=document.createElement('button');cb.type='button';cb.className='tb';cb.textContent='✥ Crop';cb.title='Reframe this photo in its tile';
+      cb.addEventListener('click',function(){startCrop(cb.closest('.tile'),p);});top.appendChild(cb);}
+    if(assets){
+      var rb=document.createElement('button');rb.type='button';rb.className='tb';rb.textContent='⇄ Replace';rb.title='Swap in a different photo, keeping its place, caption and gallery';
+      rb.addEventListener('click',function(){pickReplace(p,rb);});top.appendChild(rb);
+      if(p.rep){var ob=document.createElement('button');ob.type='button';ob.className='tb';ob.textContent='↺ Original';ob.title='Go back to the original photo';
+        ob.addEventListener('click',function(){var old=cfg.replaced[p.key];delete cfg.replaced[p.key];delete cfg.focus[p.key];commit('Original restored');if(old&&old.id)assets.delete(old.id).catch(function(){});});top.appendChild(ob);}
+    }
+    top.appendChild(sel);top.appendChild(star);top.appendChild(rm);
+    var inp=document.createElement('input');inp.type='text';inp.value=p.c;inp.placeholder='Caption';inp.setAttribute('aria-label','Caption');inp.className='capin';
+    var ct;inp.addEventListener('input',function(){clearTimeout(ct);ct=setTimeout(function(){
+      if(p.up)cfg.added.forEach(function(a){if(a.id===p.id)a.c=inp.value;});else cfg.captions[p.key]=inp.value;
+      p.c=inp.value;save('Caption saved');},700);});
+    t.appendChild(top);t.appendChild(inp);
+    t.addEventListener('click',function(e){e.stopPropagation();});
+    t.addEventListener('keydown',function(e){e.stopPropagation();});
+    return t;
+  }
+
+
+
+
+  // ---------- replace ----------
+  function pickReplace(p,btn){
+    var inp=document.createElement('input');inp.type='file';inp.accept='image/*';
+    inp.addEventListener('change',function(){
+      var f=inp.files&&inp.files[0];if(!f||!/^image\//.test(f.type))return;
+      btn.textContent='Uploading…';btn.disabled=true;status('Replacing photo…');
+      resize(f).then(function(r){return assets.upload(r.blob).then(function(a){
+        var old=null;cfg.replaced=cfg.replaced||{};
+        if(p.up){cfg.added.forEach(function(x){if(x.id===p.id){old=x.id;x.id=a.id;x.url=a.url;x.w=r.w;x.h=r.h;}});
+          // keep its place, home spot, caption and crop key under the new id
+          var nk='a:'+a.id;['home','captions'].forEach(function(f2){if(cfg[f2]&&p.key in cfg[f2]){cfg[f2][nk]=cfg[f2][p.key];delete cfg[f2][p.key];}});
+          delete cfg.focus[p.key];
+          Object.keys(cfg.order||{}).forEach(function(g){cfg.order[g]=cfg.order[g].map(function(k){return k===p.key?nk:k;});});
+        }else{var prev=cfg.replaced[p.key];old=prev&&prev.id;cfg.replaced[p.key]={id:a.id,url:a.url,w:r.w,h:r.h};delete cfg.focus[p.key];}
+        commit('Photo replaced');if(old)assets.delete(old).catch(function(){});
+      });}).catch(function(){btn.textContent='⇄ Replace';btn.disabled=false;status('Couldn’t replace with '+f.name+'. Use a JPG or PNG under 20 MB.',true);});
+    });
+    inp.click();
+  }
+
+  // ---------- crop (home grid) ----------
+  function applyCrop(im,p){
+    im.style.objectPosition=p.fx+'% '+p.fy+'%';
+    if(p.z>1){im.style.transform='scale('+p.z+')';im.style.transformOrigin=p.fx+'% '+p.fy+'%';}
+    else{im.style.transform='';}
+  }
+  var cropping=null;
+  function startCrop(b,p){
+    if(cropping)endCrop(false);
+    cropping={b:b,p:p,fx:p.fx,fy:p.fy,z:p.z};
+    b.classList.add('cropping');b.draggable=false;
+    var im=b.querySelector('img');
+    var bar=document.createElement('div');bar.className='cropbar mono';
+    bar.innerHTML='<span>Drag to reframe</span>';
+    function btn(t,lbl,fn){var x=document.createElement('button');x.type='button';x.className='tb';x.textContent=t;x.setAttribute('aria-label',lbl);x.addEventListener('click',function(e){e.stopPropagation();fn();});bar.appendChild(x);}
+    btn('−','Zoom out',function(){cropping.z=Math.max(1,+(cropping.z-.15).toFixed(2));upd();});
+    btn('+','Zoom in',function(){cropping.z=Math.min(3,+(cropping.z+.15).toFixed(2));upd();});
+    btn('Reset','Reset crop',function(){cropping.fx=50;cropping.fy=50;cropping.z=1;upd();});
+    btn('Done','Save crop',function(){endCrop(true);});
+    b.appendChild(bar);
+    function upd(){applyCrop(im,{fx:cropping.fx,fy:cropping.fy,z:cropping.z});}
+    var start=null;
+    function down(e){if(e.target.closest('.cropbar'))return;e.preventDefault();start={x:e.clientX,y:e.clientY,fx:cropping.fx,fy:cropping.fy};b.setPointerCapture(e.pointerId);}
+    function move(e){
+      if(!start)return;
+      var W=b.clientWidth,H=b.clientHeight,s=Math.max(W/p.w,H/p.h)*cropping.z;
+      var ox=p.w*s-W,oy=p.h*s-H;
+      if(ox>1)cropping.fx=Math.min(100,Math.max(0,start.fx-(e.clientX-start.x)/ox*100));
+      if(oy>1)cropping.fy=Math.min(100,Math.max(0,start.fy-(e.clientY-start.y)/oy*100));
+      upd();
+    }
+    function up(){start=null;}
+    b.addEventListener('pointerdown',down);b.addEventListener('pointermove',move);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);
+    cropping.off=function(){b.removeEventListener('pointerdown',down);b.removeEventListener('pointermove',move);b.removeEventListener('pointerup',up);b.removeEventListener('pointercancel',up);bar.remove();b.classList.remove('cropping');b.draggable=true;};
+    status('Cropping · drag the photo, then press Done');
+  }
+  function endCrop(keep){
+    if(!cropping)return;var c=cropping;cropping=null;c.off();
+    if(keep){cfg.focus=cfg.focus||{};
+      if(c.fx===50&&c.fy===50&&c.z===1)delete cfg.focus[c.p.key];else cfg.focus[c.p.key]=[Math.round(c.fx*10)/10,Math.round(c.fy*10)/10,c.z];
+      commit('Crop saved');}
+  }
+
+  // ---------- reordering ----------
+  function setOrder(view,keys){cfg.order=cfg.order||{};cfg.order[view]=keys;commit('Order updated');}
+  function nudge(view,k,d){
+    var keys=by[view].map(function(p){return p.key;}),i=keys.indexOf(k),j=i+d;
+    if(i<0||j<0||j>=keys.length)return;keys.splice(i,1);keys.splice(j,0,k);setOrder(view,keys);
+  }
+  var dragKey=null;
+  function dragify(b,p,view){
+    b.draggable=true;
+    b.addEventListener('mousedown',function(e){b.draggable=!e.target.closest('input,select,button');});
+    b.addEventListener('mouseup',function(){b.draggable=true;});
+    b.addEventListener('dragstart',function(e){dragKey=p.key;b.classList.add('dragging');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',p.key);}catch(x){}});
+    b.addEventListener('dragend',function(){dragKey=null;b.classList.remove('dragging');document.querySelectorAll('.drop-l,.drop-r').forEach(function(x){x.classList.remove('drop-l','drop-r');});});
+    b.addEventListener('dragover',function(e){
+      if(!dragKey||dragKey===p.key)return;e.preventDefault();e.dataTransfer.dropEffect='move';
+      var r=b.getBoundingClientRect(),after=e.clientX>r.left+r.width/2;
+      b.classList.toggle('drop-r',after);b.classList.toggle('drop-l',!after);
+    });
+    b.addEventListener('dragleave',function(){b.classList.remove('drop-l','drop-r');});
+    b.addEventListener('drop',function(e){
+      if(!dragKey||dragKey===p.key)return;e.preventDefault();
+      var after=b.classList.contains('drop-r');b.classList.remove('drop-l','drop-r');
+      var keys=by[view].map(function(q){return q.key;}).filter(function(k){return k!==dragKey;});
+      var i=keys.indexOf(p.key);keys.splice(after?i+1:i,0,dragKey);dragKey=null;setOrder(view,keys);
+    });
+  }
+
+  // ---------- saving ----------
+  var st=document.getElementById('ed-st'),writing=false,dirty=false;
+  function status(s,bad){st.textContent=s;st.classList.toggle('bad',!!bad);}
+  function save(msg){
+    if(!docRef){status('Not connected. Changes can’t be saved.',true);return;}
+    if(writing){dirty=true;return;}
+    writing=true;status('Saving…');
+    docRef.set(JSON.parse(JSON.stringify(cfg))).then(function(){
+      writing=false;if(dirty){dirty=false;save(msg);return;}status(msg?msg+' · saved':'All changes saved');
+    },function(e){writing=false;status(e&&e.code==='invalid_argument'?'You don’t have permission to edit this site.':'Couldn’t save. Try again.',true);});
+  }
+  function commit(msg){render();save(msg);}
+
+  // ---------- uploads ----------
+  function resize(file){
+    return createImageBitmap(file,{imageOrientation:'from-image'}).then(function(bm){
+      var s=Math.min(1,1800/Math.max(bm.width,bm.height)),w=Math.round(bm.width*s),h=Math.round(bm.height*s);
+      var c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(bm,0,0,w,h);
+      return new Promise(function(res,rej){c.toBlob(function(b){b?res({blob:b,w:w,h:h}):rej();},'image/jpeg',.82);});
+    });
+  }
+  function addFiles(g,files){
+    files=[].slice.call(files).filter(function(f){return /^image\//.test(f.type);});
+    if(!files.length||!assets)return;
+    var out=document.querySelector('[data-upst="'+g+'"]'),done=0;
+    function next(i){
+      if(i>=files.length){out.textContent='';commit(done+' photo'+(done===1?'':'s')+' added');return;}
+      out.textContent='Uploading '+(i+1)+' of '+files.length+'…';
+      var f=files[i];
+      resize(f).then(function(r){return assets.upload(r.blob).then(function(a){
+        cfg.added.push({id:a.id,url:a.url,g:g,c:f.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' '),y:'',w:r.w,h:r.h,ts:Date.now()});done++;
+      });}).catch(function(){status('Couldn’t upload '+f.name+'. Use a JPG or PNG under 20 MB.',true);}).then(function(){next(i+1);});
+    }
+    next(0);
+  }
+  document.querySelectorAll('[data-file]').forEach(function(inp){inp.addEventListener('change',function(){addFiles(inp.dataset.file,inp.files);inp.value='';});});
+  document.querySelectorAll('[data-add]').forEach(function(z){
+    z.addEventListener('dragover',function(e){e.preventDefault();z.classList.add('over');});
+    z.addEventListener('dragleave',function(){z.classList.remove('over');});
+    z.addEventListener('drop',function(e){e.preventDefault();z.classList.remove('over');addFiles(z.dataset.add,e.dataTransfer.files);});
+  });
+
+  // ---------- edit mode toggle ----------
+  var edBtn=document.getElementById('ed-btn'),edBar=document.getElementById('ed-bar');
+  function setEditing(on){
+    if(cropping)endCrop(false);
+    editing=on;document.body.classList.toggle('editing',on);edBar.hidden=!on;
+    edBtn.textContent=on?'Done editing':'Edit galleries';edBtn.setAttribute('aria-pressed',on?'true':'false');
+    if(on&&!assets)status('Uploads aren’t available in this view. You can still remove, move and caption photos.');
+    else if(on)status('Changes save automatically and show for everyone.');
+    render();
+  }
+  edBtn.addEventListener('click',function(){setEditing(!editing);});
+  document.getElementById('ed-done').addEventListener('click',function(){setEditing(false);});
+
+  // ---------- video players ----------
+  function ytId(s){if(!s)return'';var m=String(s).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(s)?s:'');}
+  function player(v){
+    var b=document.createElement('button');b.type='button';b.className='player'+(v.poster?'':' type');
+    if(v.poster)b.style.backgroundImage='url('+v.poster+')';
+    b.setAttribute('aria-label','Play '+v.t);
+    b.innerHTML=(v.poster?'<span class="shade"></span>':'')+'<span class="pm mono">'+v.m+'</span><span class="pt">'+v.t+'</span>'+
+      '<span class="pb" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z" fill="currentColor"/></svg></span><span class="soon mono">YouTube link coming soon</span>';
+    b.addEventListener('click',function(){
+      var id=ytId(v.yt);
+      if(!id){b.classList.add('msg');setTimeout(function(){b.classList.remove('msg');},2400);return;}
+      var d=document.createElement('div');d.className='player';
+      var f=document.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+      f.title=v.t;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+      d.appendChild(f);b.replaceWith(d);
+    });
+    return b;
+  }
+  function mount(host,v,withMeta){
+    host.appendChild(player(v));
+    if(withMeta){var m=document.createElement('div');m.className='vm mono';m.innerHTML='<b>'+v.t+'</b><span>'+v.m+'</span>';host.appendChild(m);}
+  }
+
+  // ---------- lightbox ----------
+  var lb=document.getElementById('lb'),lbImg=document.getElementById('lb-img'),cur={k:'',i:0},lastFocus=null;
+  function lbList(){return by[cur.k].filter(function(q){return !q.hidden;});}
+  function show(){
+    var list=lbList(),p=list[cur.i];if(!p)return;
+    lbImg.style.opacity=0;
+    var im=new Image();im.onload=function(){lbImg.src=p.f;lbImg.alt=p.c;lbImg.style.opacity=1;};im.src=p.f;
+    document.getElementById('lb-g').textContent=cur.k==='home'?'Selected work':GNAMES[cur.k];
+    document.getElementById('lb-c').textContent=p.c+(p.y?' · '+p.y:'');
+    document.getElementById('lb-n').textContent=String(cur.i+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');
+    [1,-1].forEach(function(d){var q=list[(cur.i+d+list.length)%list.length];new Image().src=q.f;});
+  }
+  function openLB(k,i){if(i<0)return;lastFocus=document.activeElement;cur={k:k,i:i};lb.classList.add('on');document.body.style.overflow='hidden';show();document.getElementById('lb-close').focus();}
+  function closeLB(){lb.classList.remove('on');document.body.style.overflow='';if(lastFocus)lastFocus.focus();}
+  function step(d){var n=lbList().length;cur.i=(cur.i+d+n)%n;show();}
+  document.getElementById('lb-close').onclick=closeLB;
+  document.getElementById('lb-prev').onclick=function(){step(-1);};
+  document.getElementById('lb-next').onclick=function(){step(1);};
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('lb-stage'))closeLB();});
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLB();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);});
+  var sx=null;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+  lb.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)step(dx<0?1:-1);sx=null;});
+
+  // ---------- routing + render ----------
+  var views=['home','people','landscape','things'],view='home';
+  function render(){derive();counts();layout(view);}
+  function route(){
+    var h=location.hash.replace('#','');view=views.indexOf(h)>-1?h:'home';
+    document.querySelectorAll('[data-view]').forEach(function(s){s.classList.toggle('on',s.dataset.view===view);});
+    nav.querySelectorAll('a').forEach(function(a){if(a.dataset.k===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    if(lb.classList.contains('on'))closeLB();
+    window.scrollTo(0,0);render();
+  }
+  window.addEventListener('hashchange',route);
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){layout(view);},150);});
+  route();
+
+  // ---------- connect saved edits (if available) ----------
+  function clean(d){
+    d=d||{};
+    return {hidden:Array.isArray(d.hidden)?d.hidden.filter(function(x){return typeof x==='string';}):[],
+      moved:(d.moved&&typeof d.moved==='object')?d.moved:{},home:(d.home&&typeof d.home==='object')?d.home:{},
+      captions:(d.captions&&typeof d.captions==='object')?d.captions:{},
+      added:Array.isArray(d.added)?d.added.filter(function(a){return a&&typeof a.id==='string'&&a.w>0&&a.h>0&&GNAMES[a.g];}):[],
+      order:(d.order&&typeof d.order==='object')?d.order:{},
+      replaced:(d.replaced&&typeof d.replaced==='object')?d.replaced:{},
+      focus:(d.focus&&typeof d.focus==='object')?d.focus:{}};
+  }
+})();
+</script>
+</body>
+</html>
